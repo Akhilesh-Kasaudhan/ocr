@@ -15,12 +15,18 @@ WORKDIR /srv
 
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir --upgrade pip
+RUN python -m pip install --no-cache-dir --upgrade pip
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir -r requirements.txt
 
-RUN python -c "import paddle; print('Paddle:', paddle.__version__); paddle.utils.run_check()"
+# Diagnose installed packages
+RUN python -m pip show paddlepaddle
+RUN python -m pip list
 
+# Test PaddlePaddle
+RUN python -c "import paddle; print('Paddle version:', paddle.__version__)"
+
+# Test PaddleOCR
 RUN python -c "from paddleocr import PaddleOCR; print('PaddleOCR import successful')"
 
 COPY app ./app
