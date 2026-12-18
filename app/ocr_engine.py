@@ -1,7 +1,12 @@
-from dataclasses import dataclass, field
+import loguru
+
+loguru.logger.info("Initializing OCR dependencies")
 
 import cv2
 import numpy as np
+
+from dataclasses import dataclass, field
+
 from paddleocr import PaddleOCR
 
 GOOD_SCORE = 5  # a read scoring >= this (see parsers.score_*) is accepted without trying more rotations

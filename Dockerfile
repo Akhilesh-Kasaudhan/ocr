@@ -30,7 +30,7 @@ RUN python -c "import cv2; print('OpenCV:', cv2.__version__)"
 RUN python -c "import paddle; print('Paddle:', paddle.__version__)"
 
 # Test PaddleOCR
-RUN python -c "from paddleocr import PaddleOCR; print('PaddleOCR import successful')"
+RUN python -c "import loguru; loguru.logger.info('Initializing PaddleOCR'); from paddleocr import PaddleOCR; print('PaddleOCR import successful')"
 
 COPY app ./app
 
