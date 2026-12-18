@@ -9,22 +9,27 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 \
     libgl1 \
     libstdc++6 \
+    libglx0 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /srv
 
 COPY requirements.txt .
 
-# Install build tools required by PaddlePaddle
 RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
 
-# Install application dependencies
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
-# Verify PaddlePaddle
-RUN python -c "import paddle; print('Paddle version:', paddle.__version__)"
+# Check installed versions
+RUN python -m pip show paddlepaddle paddleocr opencv-python opencv-contrib-python
 
-# Verify PaddleOCR
+# Test OpenCV independently
+RUN python -c "import cv2; print('OpenCV:', cv2.__version__)"
+
+# Test PaddlePaddle
+RUN python -c "import paddle; print('Paddle:', paddle.__version__)"
+
+# Test PaddleOCR
 RUN python -c "from paddleocr import PaddleOCR; print('PaddleOCR import successful')"
 
 COPY app ./app
