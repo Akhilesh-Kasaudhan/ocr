@@ -1,0 +1,16 @@
+# Lives next to the ocr-service folder. Run:  docker compose up -d --build
+services:
+  ocr-service:
+    build: ./ocr-service
+    container_name: paypaisa-ocr
+    restart: unless-stopped
+    environment:
+      OCR_API_KEY: ${OCR_API_KEY:?set OCR_API_KEY in .env}
+    ports:
+      - "8001:8001"          # remove this in production; keep it internal-only
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

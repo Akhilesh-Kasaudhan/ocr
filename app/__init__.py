@@ -1,0 +1,1 @@
+# Makes "app" a Python package so uvicorn can load app.main:app
