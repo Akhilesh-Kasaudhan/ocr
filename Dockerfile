@@ -22,7 +22,7 @@ RUN python -c "import pyclipper; print('pyclipper:', pyclipper.__version__)"
 COPY app ./app
 
 # Pre-download PaddleOCR models
-RUN python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)"
+# RUN python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)"
 
 EXPOSE 8001
 
